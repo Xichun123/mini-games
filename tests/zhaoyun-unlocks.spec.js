@@ -15,7 +15,15 @@ test('zhao yun unlocks props and weapons immediately for old saves', async ({ pa
     _lastShareStaminaTime: 123456,
   };
 
-  await page.goto('/zhaoyun-adou/index.html?cloud=off', { waitUntil: 'domcontentloaded' });
+  const forbiddenRequests = [];
+  page.on('request', (req) => {
+    const url = req.url();
+    if (/relay\.euv\.pp\.ua|api\.euv\.pp\.ua|api01\.mihuangame\.com\/api\/v2\/zyyad\/game\/(country\/list|province\/detail\/list|start|end)/i.test(url)) {
+      forbiddenRequests.push(url);
+    }
+  });
+
+  await page.goto('/zhaoyun-adou/index.html', { waitUntil: 'domcontentloaded' });
   await page.evaluate((save) => localStorage.setItem('playerData', JSON.stringify(save)), oldSave);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.wx && window.Laya, null, { timeout: 15000 });
@@ -47,8 +55,13 @@ test('zhao yun unlocks props and weapons immediately for old saves', async ({ pa
       return null;
     };
     const shopBtn = findNode(window.Laya.stage, 'shopBtn');
-    return !!shopBtn && shopBtn.visible === true && shopBtn.__featureUnlockPatched === true;
+    const rankBtn = findNode(window.Laya.stage, 'rankBtn');
+    return !!shopBtn && shopBtn.visible === true && shopBtn.__featureUnlockPatched === true && (!rankBtn || rankBtn.visible === false);
   }, null, { timeout: 15000 });
+
+  await expect(page.locator('#zhao-cloud-layer')).toHaveCount(0);
+  await expect(page.locator('#zhao-pvp-entry')).toHaveCount(0);
+  expect(forbiddenRequests).toEqual([]);
 
   await page.evaluate(() => {
     const findNode = (root, name) => {

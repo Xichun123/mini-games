@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('battle share reward is granted immediately on click', async ({ page }) => {
   test.setTimeout(30000);
-  await page.goto('/zhaoyun-adou/index.html?cloud=off', { waitUntil: 'domcontentloaded' });
+  await page.goto('/zhaoyun-adou/index.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => {
     const find = (root, name) => {
       if (!root) return null;
@@ -39,7 +39,8 @@ test('battle share reward is granted immediately on click', async ({ page }) => 
       }
       return null;
     };
-    return !!find(window.Laya.stage, 'shovelAd');
+    const shareButton = find(window.Laya.stage, 'shovelAd');
+    return !!(shareButton && shareButton._events && shareButton._events.click && shareButton._events.click._items);
   }, null, { timeout: 10000 });
 
   const rewardsGrantedSynchronously = await page.evaluate(() => {

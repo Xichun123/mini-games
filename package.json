@@ -1,14 +1,10 @@
 {
   "name": "cc",
   "version": "1.0.0",
-  "description": "HTML5 小游戏合集，含赵云与阿斗浏览器云存档服务。",
+  "description": "HTML5 纯静态小游戏合集。",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
-    "test:cloud-api": "node cloud/zhaoyun-adou-api/scripts/test-api.mjs",
-    "test:pvp-e2e": "node cloud/zhaoyun-adou-api/scripts/test-pvp-browser.mjs",
-    "typecheck:cloud": "tsc -p cloud/zhaoyun-adou-api/tsconfig.json --noEmit",
-    "dev:cloud-api": "wrangler dev --config cloud/zhaoyun-adou-api/wrangler.jsonc"
+    "test": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -23,9 +19,6 @@
   },
   "homepage": "https://github.com/Xichun123/mini-games#readme",
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
-    "@types/node": "^26.1.1",
-    "typescript": "^7.0.2",
-    "wrangler": "^4.110.0"
+    "@playwright/test": "^1.60.0"
   }
 }

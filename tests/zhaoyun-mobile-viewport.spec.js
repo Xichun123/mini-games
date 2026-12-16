@@ -10,7 +10,7 @@ test.use({
 test('zhao yun mobile viewport resize keeps bottom touch coordinates in stage', async ({ page }) => {
   test.setTimeout(30000);
 
-  await page.goto('/zhaoyun-adou/index.html?cloud=off', { waitUntil: 'domcontentloaded' });
+  await page.goto('/zhaoyun-adou/index.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.Laya && window.Laya.stage && window.canvas, null, { timeout: 15000 });
   await page.waitForTimeout(1000);
 

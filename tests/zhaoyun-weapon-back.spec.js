@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('weapon backpack back arrow returns to the main scene', async ({ page }) => {
   test.setTimeout(30000);
-  await page.goto('/zhaoyun-adou/index.html?cloud=off', { waitUntil: 'domcontentloaded' });
+  await page.goto('/zhaoyun-adou/index.html', { waitUntil: 'domcontentloaded' });
 
   await page.waitForFunction(() => {
     const findNode = (root, name) => {

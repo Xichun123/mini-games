@@ -47,11 +47,18 @@
         var weaponBtn = findNode(L.stage, 'weaponBtn');
         var shopBtn = findNode(L.stage, 'shopBtn');
         var shopWalk = findNode(L.stage, 'shopWalk');
+        var rankBtn = findNode(L.stage, 'rankBtn');
         var weaponPanel = findNode(L.stage, 'weaponPanel');
 
         patchButton(weaponBtn, 'scene/WeaponScene.ls');
         patchButton(shopBtn, 'scene/ShopScene.ls');
         patchButton(shopWalk, 'scene/ShopScene.ls');
+
+        // 纯单机版无在线排行榜，隐藏主界面排行榜按钮避免无效入口。
+        if (rankBtn) {
+            rankBtn.visible = false;
+            rankBtn.mouseEnabled = false;
+        }
 
         // 武器场景由上面的直开入口进入，原返回事件缺少导航上下文；仅在该场景内兜底返回主界面。
         if (weaponPanel && weaponPanel.parent) {

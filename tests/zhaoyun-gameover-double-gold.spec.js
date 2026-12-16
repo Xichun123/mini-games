@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('game over double gold is claimed immediately on click', async ({ page }) => {
   test.setTimeout(30000);
-  await page.goto('/zhaoyun-adou/index.html?cloud=off', { waitUntil: 'domcontentloaded' });
+  await page.goto('/zhaoyun-adou/index.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.Laya && window.Laya.stage, null, { timeout: 15000 });
 
   await page.evaluate(() => {

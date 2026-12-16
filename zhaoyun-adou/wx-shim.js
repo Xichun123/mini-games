@@ -384,8 +384,8 @@
         var aborted = false;
         var controller = null;
 
-        // 浏览器版使用独立的云排行榜，彻底阻止原小游戏总榜/省榜请求。
-        if (window.ZhaoCloud && window.ZhaoCloud.isLegacyRankUrl(url)) {
+        // 纯单机浏览器版彻底阻止原小游戏总榜/省榜请求。
+        if (/api01\.mihuangame\.com\/api\/v2\/zyyad\/game\/(country\/list|province\/detail\/list)/i.test(String(url || ''))) {
             setTimeout(function () {
                 var error = { errMsg: 'request:fail legacy rank disabled' };
                 opts.fail && opts.fail(error);
@@ -394,7 +394,7 @@
             return { abort: function () { aborted = true; } };
         }
 
-        // 浏览器好友局不使用原游戏服务端结算，禁止发送开始/结束对局上报。
+        // 纯单机浏览器版不使用原游戏服务端结算，禁止发送开始/结束对局上报。
         // 返回兼容的成功响应，避免原游戏把主动禁用误报成网络异常。
         if (/^https?:\/\/api01\.mihuangame\.com\/api\/v2\/zyyad\/game\/(start|end)(?:[/?#]|$)/i.test(String(url || ''))) {
             setTimeout(function () {

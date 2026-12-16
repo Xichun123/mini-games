@@ -28,9 +28,20 @@ test('zhao yun settings include a fullscreen toggle', async ({ page }) => {
     };
   });
 
-  await page.goto('/zhaoyun-adou/index.html?cloud=off', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.Laya && window.Laya.stage && window.canvas, null, { timeout: 15000 });
-  await page.evaluate(() => window.Laya.Scene.open('scene/SettingScene.ls'));
+  await page.goto('/zhaoyun-adou/index.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => {
+    const find = (root, name) => {
+      if (!root) return null;
+      if (root.name === name) return root;
+      for (const child of root._children || root._childs || []) {
+        const found = find(child, name);
+        if (found) return found;
+      }
+      return null;
+    };
+    return !!(window.Laya && window.Laya.stage && window.canvas && find(window.Laya.stage, 'playBtn'));
+  }, null, { timeout: 15000 });
+  await page.evaluate(() => { window.Laya.Scene.open('scene/SettingScene.ls'); });
   await page.waitForFunction(() => window.__fullscreenToggleInjected === true, null, { timeout: 10000 });
 
   const initial = await page.evaluate(() => {

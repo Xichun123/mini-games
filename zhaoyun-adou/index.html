@@ -7,8 +7,6 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#000000">
     <title>赵云与阿斗</title>
-    <link rel="stylesheet" href="browser-cloud.css?v=cloud1">
-    <link rel="stylesheet" href="browser-pvp.css?v=pvp6">
     <style>
         /* 桌面端：居中手机竖屏壳；手机端：铺满可见视口 */
         html, body {
@@ -177,39 +175,11 @@
         // 部分适配层会读取 __devtoolssubContext；不定义即走非子上下文路径。
     </script>
     <script src="fullscreen-toggle.js?v=cheat6"></script>
-    <script src="wx-shim.js?v=cloud2"></script>
+    <script src="wx-shim.js?v=offline1"></script>
     <script src="mini-game-loader.js?v=cheat6"></script>
     <script src="laya-interceptor.js?v=cheat6"></script>
-    <script src="cloud-config.js?v=cloud4"></script>
-    <script src="browser-cloud.js?v=cloud2"></script>
-    <script src="browser-pvp.js?v=pvp6"></script>
-    <script>
-        // 必须先完成玩家身份确认和云/本地存档合并，再启动游戏，避免默认存档覆盖云进度。
-        (async function bootAfterCloudLogin() {
-            function loadScript(src) {
-                return new Promise(function (resolve, reject) {
-                    var script = document.createElement('script');
-                    script.src = src;
-                    script.onload = resolve;
-                    script.onerror = function () { reject(new Error('加载失败：' + src)); };
-                    document.body.appendChild(script);
-                });
-            }
-
-            try {
-                window.ZhaoPvp.beforeCloudStart();
-                await window.ZhaoCloud.start();
-                window.ZhaoPvp.afterCloudStart();
-                await loadScript('game.js?v=cloud1');
-                await loadScript('input-fix.js?v=cheat6');
-                await loadScript('unlock-features.js?v=cheat7');
-                window.ZhaoCloud.onGameLoaded();
-                window.ZhaoPvp.onGameLoaded();
-            } catch (error) {
-                console.error('[cloud boot]', error);
-                window.ZhaoCloud.showFatal(error && error.message || '游戏启动失败，请刷新重试');
-            }
-        })();
-    </script>
+    <script src="game.js?v=offline1"></script>
+    <script src="input-fix.js?v=cheat6"></script>
+    <script src="unlock-features.js?v=offline1"></script>
 </body>
 </html>
